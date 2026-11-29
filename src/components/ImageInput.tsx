@@ -118,7 +118,7 @@ export function ImageInput({
           )}
           style={{
             color: currentColors.text,
-            borderColor: dragging || preview ? currentColors.primary : currentColors.border,
+            borderColor: dragging || preview ? currentColors.primary : currentColors.controlBorder,
             backgroundColor: dragging
               ? "color-mix(in srgb, var(--theme-primary) 10%, transparent)"
               : "transparent",

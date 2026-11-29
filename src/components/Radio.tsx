@@ -71,7 +71,7 @@ export function Radio({
           control.className,
         )}
         style={{
-          borderColor: isChecked ? currentColors.primary : currentColors.border,
+          borderColor: isChecked ? currentColors.primary : currentColors.controlBorder,
           ...control.style,
         }}
       >

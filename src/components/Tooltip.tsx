@@ -89,7 +89,7 @@ export function Tooltip({
       ref={tooltipRef}
       id={id}
       role="tooltip"
-      className={cx("fixed px-2 py-1 text-sm rounded-md border shadow-float", root.className, className)}
+      className={cx("fixed z-1001 px-2 py-1 text-sm rounded-md border shadow-float", root.className, className)}
       style={{
         top: placement?.top ?? 0,
         left: placement?.left ?? 0,

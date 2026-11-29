@@ -57,7 +57,7 @@ export function Switch({
           track.className,
         )}
         style={{
-          backgroundColor: isOn ? currentColors.primary : currentColors.border,
+          backgroundColor: isOn ? currentColors.primary : currentColors.controlBorder,
           ...track.style,
           ...style,
         }}

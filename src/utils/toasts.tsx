@@ -60,7 +60,7 @@ export function ToastContainer() {
 
   return (
     <div
-      className="absolute inset-0 flex flex-col gap-2 p-4"
+      className="absolute inset-0 z-1002 flex flex-col gap-2 p-4"
       style={{ pointerEvents: "none", ...positionStyles[notifications.position] }}
     >
       {current.map(({ id, message, color, onClick, themeVariant }) => (

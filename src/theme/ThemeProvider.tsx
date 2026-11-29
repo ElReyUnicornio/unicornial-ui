@@ -76,6 +76,7 @@ export function ThemeProvider({ children, config }: ThemeProviderProps) {
       "--theme-text": currentColors.text,
       "--theme-background": currentColors.background,
       "--theme-border": currentColors.border,
+      "--theme-control-border": currentColors.controlBorder,
       "--theme-header-background": currentColors.header.background,
       "--theme-header-border": currentColors.header.border,
       // Slightly shifted surface and its two shadows, used by the neumorph variant.

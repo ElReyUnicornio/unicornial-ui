@@ -70,7 +70,7 @@ const box = instantiate(({ close, update }) => <MyDialog onDone={close} />); // 
 
 ## Theming
 
-- Colors: `theme.colors` and `theme.dark.colors` (`primary`, `secondary`, `text`, `background`, `border`, `header.{background,border}`). Toggle dark with `useTheme().setDarkMode(true)` or `config.theme.dark.enabled`.
+- Colors: `theme.colors` and `theme.dark.colors` (`primary`, `secondary`, `text`, `background`, `border`, `controlBorder` for the edges of inputs, switches, radios and sliders, `header.{background,border}`). Toggle dark with `useTheme().setDarkMode(true)` or `config.theme.dark.enabled`.
 - `useTheme()` returns the `theme` values, `env`, `currentColors` (active mode) and setters: `setColors`, `setDark`, `setDarkMode`, `setText`, `setNotifications`, `setVariant`, `setTheme`, `setEnv`.
 - Text classes: `useTheme().text.{title,subtitle,paragraph}` are Tailwind class strings you can reuse for consistent headings.
 - Variants: `variants[name][component][part] = { className?, style? }`. Component and part names are typed (`ComponentParts`), so a typo is a TypeScript error. See [references/components.md](references/components.md) for the part list.
@@ -81,7 +81,7 @@ const box = instantiate(({ close, update }) => <MyDialog onDone={close} />); // 
 </ThemeProvider>
 ```
 
-- CSS variables you can use inside variant styles: `--theme-primary`, `--theme-secondary`, `--theme-text`, `--theme-background`, `--theme-border`, `--theme-primary-gradient`, `--theme-soft`, and `--alert-color`/`--alert-bg`/`--alert-border` inside `alert` and `toast`. Tailwind utilities `bg-accent`, `text-text`, `border-border`, `bg-hover` also follow the active theme.
+- CSS variables you can use inside variant styles: `--theme-primary`, `--theme-secondary`, `--theme-text`, `--theme-background`, `--theme-border`, `--theme-control-border`, `--theme-primary-gradient`, `--theme-soft`, and `--alert-color`/`--alert-bg`/`--alert-border` inside `alert` and `toast`. Tailwind utilities `bg-accent`, `text-text`, `border-border`, `bg-hover` also follow the active theme.
 - Tailwind classes put in the config only work if the library CSS or your own Tailwind build contains them; prefer `style` for values that must always apply.
 
 ## HTTP wrappers

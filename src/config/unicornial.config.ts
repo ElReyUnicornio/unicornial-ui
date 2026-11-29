@@ -15,6 +15,7 @@ export const unicornialConfig = {
       text: "#000000",
       background: "#ffffff",
       border: "#e4e4e7",
+      controlBorder: "#8b8896",
       header: {
         background: "#ffffff",
         border: "#e4e4e7",
@@ -28,6 +29,7 @@ export const unicornialConfig = {
         text: "#ffffff",
         background: "#0b0912",
         border: "#2a2535",
+        controlBorder: "#6b6584",
         header: {
           background: "#0b0912",
           border: "#2a2535",

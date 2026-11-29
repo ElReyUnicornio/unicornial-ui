@@ -11,10 +11,14 @@ export interface Placement {
   /** Distance from the floating element's start edge to the anchor's center (for arrows). */
   arrowOffset: number;
   anchorWidth: number;
+  /** Set when the element fits on neither side: the height that keeps it on screen. */
+  maxHeight?: number;
 }
 
 const SCREEN_MARGIN = 8;
 const ARROW_PADDING = 10;
+/** Below this, a scrolling panel is unusable, so it covers the anchor instead. */
+const MIN_PANEL_HEIGHT = 160;
 
 const opposite: Record<Side, Side> = {
   top: "bottom",
@@ -32,7 +36,7 @@ function alignStart(anchorStart: number, anchorSize: number, size: number, align
 
 export function computePlacement(
   anchor: DOMRect,
-  floating: DOMRect,
+  floating: Pick<DOMRect, "width" | "height">,
   preferred: Side,
   gap: number,
   align: Align = "center",
@@ -69,10 +73,17 @@ export function computePlacement(
       SCREEN_MARGIN,
       vw - floating.width - SCREEN_MARGIN,
     );
+    const room = space[position] - gap - SCREEN_MARGIN;
+    const maxHeight = fits(position)
+      ? undefined
+      : Math.max(room, Math.min(MIN_PANEL_HEIGHT, vh - 2 * SCREEN_MARGIN));
+    const height = Math.min(floating.height, maxHeight ?? floating.height);
+    const wanted = position === "top" ? anchor.top - height - gap : anchor.bottom + gap;
     return {
       position,
       left,
-      top: position === "top" ? anchor.top - floating.height - gap : anchor.bottom + gap,
+      top: maxHeight === undefined ? wanted : clamp(wanted, SCREEN_MARGIN, vh - height - SCREEN_MARGIN),
+      maxHeight,
       arrowOffset: clamp(center - left, ARROW_PADDING, floating.width - ARROW_PADDING),
       anchorWidth: anchor.width,
     };
@@ -117,9 +128,12 @@ export function useFloatingPlacement({
     const anchor = anchorRef.current;
     const floating = floatingRef.current;
     if (!anchor || !floating) return;
+    const box = floating.getBoundingClientRect();
+    // the natural height, even while a `maxHeight` is applied; otherwise it would flip back and forth
+    const natural = floating.scrollHeight + floating.offsetHeight - floating.clientHeight;
     const next = computePlacement(
       anchor.getBoundingClientRect(),
-      floating.getBoundingClientRect(),
+      { width: box.width, height: Math.max(box.height, natural) },
       position,
       gap,
       align,
@@ -130,7 +144,8 @@ export function useFloatingPlacement({
       prev.top === next.top &&
       prev.left === next.left &&
       prev.arrowOffset === next.arrowOffset &&
-      prev.anchorWidth === next.anchorWidth
+      prev.anchorWidth === next.anchorWidth &&
+      prev.maxHeight === next.maxHeight
         ? prev
         : next,
     );

@@ -127,7 +127,7 @@ export function Slider({
             "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-accent/50",
             track.className,
           )}
-          style={{ background: trackBackground ?? currentColors.border, ...track.style }}
+          style={{ background: trackBackground ?? currentColors.controlBorder, ...track.style }}
         >
           {!trackBackground && (
             <div
@@ -148,7 +148,7 @@ export function Slider({
             style={{
               left: `${ratio * 100}%`,
               transform: "translate(-50%, -50%)",
-              borderColor: trackBackground ? currentColors.border : currentColors.primary,
+              borderColor: trackBackground ? currentColors.controlBorder : currentColors.primary,
               ...thumb.style,
             }}
           />

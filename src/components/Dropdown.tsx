@@ -74,13 +74,15 @@ export function Dropdown({
       ref={dropdownRef}
       id={id}
       role={role}
-      className={cx("fixed rounded-md border shadow-float", root.className, className)}
+      className={cx("fixed z-1001 rounded-md border shadow-float", root.className, className)}
       style={{
         top: placement?.top ?? 0,
         left: placement?.left ?? 0,
         minWidth: matchWidth ? placement?.anchorWidth : undefined,
         width: "max-content",
         maxWidth: "calc(100vw - 16px)",
+        maxHeight: placement?.maxHeight,
+        overflowY: placement?.maxHeight ? "auto" : undefined,
         // Hidden until measured so it never flashes in the wrong place.
         visibility: placement ? "visible" : "hidden",
         // The portal layer ignores pointer events; the dropdown must receive them.

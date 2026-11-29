@@ -47,7 +47,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     switch (variant) {
       case "primary":
         return {
-          backgroundColor: primary,
+          backgroundColor: "var(--theme-primary-from)",
           color: "#fff",
           ["--tw-ring-color" as any]: primaryRing,
         };

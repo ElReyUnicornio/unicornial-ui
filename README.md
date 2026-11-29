@@ -143,7 +143,7 @@ Claves de `theme`:
 
 | Clave | Contenido |
 |---|---|
-| `colors` | `primary`, `secondary`, `text`, `background`, `border`, `header.{background,border}` |
+| `colors` | `primary`, `secondary`, `text`, `background`, `border`, `controlBorder` (bordes de campos, switches, radios y sliders; antes usaban `border`), `header.{background,border}` |
 | `dark` | `enabled` y `colors` (misma forma que `colors`) para el modo oscuro |
 | `text` | clases Tailwind para `title`, `subtitle`, `paragraph` |
 | `notifications` | `position` de los toasts |
@@ -173,7 +173,7 @@ Claves de `env`: `apiUrl` (url base de los wrappers `get`, `post`, etc.).
 
 - Se activan con la prop `themeVariant` (también como último argumento de `showModal`, `showAlert` y `showToast`). Orden de prioridad: estilos base < variante < props `className`/`style`.
 - Componentes y partes: `surface.root`, `button.root`, `input.{root,label,field}`, `header.{root,navButton}`, `modal.{backdrop,container,header,title,body}`, `alertDialog.{backdrop,container,icon,message}`, `alert.root`, `toast.root`, `tooltip.{root,arrow}`, `tab.{root,selected}`, `separator.root`, `dropdown.root`, `select.{option,optionActive}`, `switch.{track,thumb}`, `spinner.button`, `slider.{track,fill,thumb}`, `radio.{control,dot}`, `progressBar.{track,bar}`, `imageInput.area`, `datePicker.{day,daySelected}`, `colorPicker.swatch`, `drawer.{backdrop,container,header,title,body}`, `accordion.{root,item,header,body}`, `sidebar.{root,header,button}`.
-- Los estilos pueden usar las variables CSS del tema: `--theme-primary`, `--theme-secondary`, `--theme-text`, `--theme-background`, `--theme-border`, `--theme-soft`, `--theme-shadow-light`, `--theme-shadow-dark`; y `--alert-color`, `--alert-bg`, `--alert-border` en `alert` y `toast`.
+- Los estilos pueden usar las variables CSS del tema: `--theme-primary`, `--theme-secondary`, `--theme-text`, `--theme-background`, `--theme-border`, `--theme-control-border`, `--theme-soft`, `--theme-shadow-light`, `--theme-shadow-dark`; y `--alert-color`, `--alert-bg`, `--alert-border` en `alert` y `toast`.
 - Si usas clases Tailwind en la configuración, los estilos en línea (`style`) ganan sobre las clases; para sobrescribir una clase base usa `style` o el modificador `!`.
 
 ### Utilidades

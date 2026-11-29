@@ -84,7 +84,7 @@ export function Backdrop({ onDismiss, className, themed, children }: BackdropPro
   useEscape(onDismiss);
   return (
     <div
-      className={cx("fixed inset-0", className, themed.className)}
+      className={cx("fixed inset-0 z-1000", className, themed.className)}
       style={{ backgroundColor: "#00000066", ...themed.style }}
       onClick={onDismiss}
     >

@@ -13,6 +13,7 @@
   --theme-text: #000000;
   --theme-background: #ffffff;
   --theme-border: #e4e4e7;
+  --theme-control-border: #8b8896;
   --theme-header-background: #ffffff;
   --theme-header-border: #e4e4e7;
   --theme-soft: color-mix(in srgb, var(--theme-background) 92%, var(--theme-text));
@@ -50,6 +51,7 @@ textarea::placeholder {
   --color-text-h: var(--theme-text);
   --color-bg: var(--theme-background);
   --color-border: var(--theme-border);
+  --color-control-border: var(--theme-control-border);
   --color-code-bg: var(--theme-secondary);
   --color-accent: var(--theme-primary);
   --color-accent-bg: color-mix(in srgb, var(--theme-primary) 10%, transparent);

@@ -7,6 +7,8 @@ export interface ThemeColors {
   text: string;
   background: string;
   border: string;
+  /** Edges of inputs, switches, radios and slider tracks. Needs 3:1 against the background. */
+  controlBorder: string;
   header: {
     background: string;
     border: string;

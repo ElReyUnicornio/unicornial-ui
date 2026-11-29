@@ -199,7 +199,8 @@ export function DatePicker({
                         isSelected && selectedVariant.className,
                       )}
                       style={{
-                        backgroundColor: isSelected ? currentColors.primary : undefined,
+                        // the darkened primary keeps AA contrast under the white number
+                        backgroundColor: isSelected ? "var(--theme-primary-from)" : undefined,
                         color: isSelected ? "#fff" : undefined,
                         fontWeight: isSelected || isToday ? 700 : undefined,
                         boxShadow:
