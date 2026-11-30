@@ -23,6 +23,8 @@ import { ProgressBar } from "./components/ProgressBar";
 import { Tooltip, type TooltipPosition } from "./components/Tooltip";
 import { showAlert, showDrawer, showModal } from "./utils/dialogs";
 import { showToast } from "./utils/toasts";
+import { instantiate } from "./utils/portal";
+import { Modal } from "./components/Modal";
 import { get, HttpError } from "./utils/http";
 import Logo from "./assets/logo.png";
 import darkLogo from "./assets/darklogo.png";
@@ -435,6 +437,36 @@ function OverlaysSection({ look }: SectionProps) {
               {side}
             </Button>
           ))}
+        </Row>
+      </Card>
+      <Card
+        title="Solid surface"
+        description={'className="solid" on a Surface or a Modal. It only changes the glass look.'}
+        look={look}
+        className="solid"
+        code={`<Surface themeVariant="glass" className="solid">...</Surface>
+
+// showModal() takes no className, so render the Modal with instantiate()
+instantiate(({ close }) => (
+  <Modal title="Title" themeVariant="glass" className="solid" onClose={close}>
+    <p>Content</p>
+  </Modal>
+));`}
+      >
+        <Row>
+          <Button
+            type="button"
+            themeVariant={look}
+            onClick={() =>
+              instantiate(({ close }) => (
+                <Modal title="Solid modal" themeVariant={look} className="solid" onClose={close}>
+                  <p>This modal uses className="solid".</p>
+                </Modal>
+              ))
+            }
+          >
+            Open solid modal
+          </Button>
         </Row>
       </Card>
       <Card title="Tooltip" description="Hover or focus each button" look={look}>

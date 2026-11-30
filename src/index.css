@@ -38,6 +38,53 @@
   --glass-shadow-strength: 2;
 }
 
+/*
+ * `<Surface className="solid">` in the glass variant: a flat, almost opaque panel. The variables
+ * don't inherit, so surfaces nested inside a solid one stay translucent.
+ */
+@property --glass-solid-fill {
+  syntax: "*";
+  inherits: false;
+}
+@property --glass-solid-sheen {
+  syntax: "*";
+  inherits: false;
+}
+@property --glass-solid-border {
+  syntax: "*";
+  inherits: false;
+}
+@property --glass-solid-shadow {
+  syntax: "*";
+  inherits: false;
+}
+
+.glass-surface.solid {
+  --glass-solid-fill: color-mix(in srgb, var(--theme-background) 92%, transparent);
+  --glass-solid-sheen: none;
+  --glass-solid-border: white;
+  --glass-solid-shadow:
+    0 24px 48px -12px rgb(49 46 129 / 0.28), 0 4px 14px -4px rgb(49 46 129 / 0.12);
+}
+
+.dark .glass-surface.solid {
+  --glass-solid-fill: color-mix(
+    in srgb,
+    color-mix(in srgb, #9d85ff 11.5%, var(--theme-background)) 94%,
+    transparent
+  );
+  --glass-solid-border: rgb(255 255 255 / 0.14);
+  --glass-solid-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.45);
+}
+
+/* The line under a dialog title: the white border would hide it in light mode. */
+.glass-surface.solid > .border-b.border-inherit {
+  border-color: rgb(30 27 75 / 0.07);
+}
+.dark .glass-surface.solid > .border-b.border-inherit {
+  border-color: transparent;
+}
+
 /* Placeholder text at 60% (the Tailwind default, 50%, is below WCAG AA contrast). */
 input::placeholder,
 textarea::placeholder {

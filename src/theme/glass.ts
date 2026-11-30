@@ -62,9 +62,28 @@ const dimmedBackdrop = {
   ...blur(8),
 } satisfies CSSProperties;
 
+/**
+ * Value that `<Surface className="solid">` replaces through a --glass-solid-* variable
+ * (index.css); every other element gets `fallback`.
+ */
+const solid = (part: "fill" | "sheen" | "border" | "shadow", fallback: string) =>
+  `var(--glass-solid-${part}, ${fallback})`;
+
+const surfaceStyle: CSSProperties = {
+  ...panel(18, PANEL_SHADOW, "1.5rem"),
+  backgroundColor: solid("fill", fill(32)),
+  backgroundImage: solid("sheen", SHEEN),
+  borderColor: solid("border", white(70)),
+  boxShadow: solid("shadow", PANEL_SHADOW),
+};
+
 // Dialogs sit over a dimmed backdrop, so they get their own (lighter in dark mode) opacity.
 const dialogContainer = {
-  backgroundColor: "color-mix(in srgb, var(--theme-background) var(--glass-dialog-fill), transparent)",
+  // Dialogs are surfaces too, so they also accept the `solid` class.
+  backgroundColor: solid(
+    "fill",
+    "color-mix(in srgb, var(--theme-background) var(--glass-dialog-fill), transparent)",
+  ),
   ...blur(24),
 } satisfies CSSProperties;
 
@@ -84,7 +103,7 @@ const notice = {
 };
 
 export const glass: ThemeVariant = {
-  surface: { root: { style: panel(18, PANEL_SHADOW, "1.5rem") } },
+  surface: { root: { className: "glass-surface", style: surfaceStyle } },
   button: {
     root: { style: { borderRadius: "0.875rem" } },
     // A translucent chip that follows the text color, instead of a solid light button.
