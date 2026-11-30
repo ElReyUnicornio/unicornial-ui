@@ -29,7 +29,7 @@ export function useFieldStyles(themeVariant?: string, variant: FieldVariant = "d
   const fieldStyle: CSSProperties = {
     color: currentColors.text,
     borderColor: currentColors.controlBorder,
-    backgroundColor: variant === "filled" ? currentColors.header.background : "transparent",
+    backgroundColor: variant === "filled" ? currentColors.surface.background : "transparent",
     ...field.style,
   };
 

@@ -86,13 +86,13 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(function Header(
   //get theme
   const themeStyle = useMemo<React.CSSProperties | undefined>(() => {
     if (!theme.enabled) return undefined;
-    const { header, text } = theme.currentColors;
+    const { surface, text } = theme.currentColors;
 
     return {
-      backgroundColor: header.background,
+      backgroundColor: surface.background,
       borderBottomWidth: 1,
       borderBottomStyle: "solid",
-      borderBottomColor: header.border,
+      borderBottomColor: surface.border,
       color: text,
     };
   }, [theme]);

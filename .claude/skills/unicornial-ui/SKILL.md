@@ -19,12 +19,12 @@ import { ThemeProvider } from "unicornial-ui";
 
 - Importing the package already loads its CSS (the Tailwind build is bundled; the consumer does not need Tailwind). `unicornial-ui/style.css` is also exported.
 - `ThemeProvider` is required for the floating helpers (`showModal`, `showToast`, `instantiate`...), because it mounts the portal `#unicornial-portal`, sets the `--theme-*` CSS variables and toggles the `dark` class on `<html>`. Components render without it using defaults, but nothing floats.
-- `config` is a partial of `unicornialConfig`, which has two parts: `theme` (colors, dark, text, notifications, variants) and `env` (`apiUrl`). Both merge deeply with the defaults.
+- `config` is a partial of `unicornialConfig`, which has two parts: `theme` (colors, dark, text, notifications, variants, themeVariant) and `env` (`apiUrl`). Both merge deeply with the defaults.
 
 ## Core rules
 
 1. **Look comes from the theme, not from per-component styles.** Prefer `config.theme` and the `themeVariant` prop over ad-hoc `className`/`style`. Precedence: base styles < variant < your `className`/`style`; inline `style` beats Tailwind classes.
-2. **`themeVariant="glass"`** (the only built-in extra look; it adapts to light and dark) is a prop on nearly every component, and the last argument of `showModal`/`showAlert`/`showToast`. Pass the same name to a whole screen for a coherent look. Define your own looks in `config.theme.variants`.
+2. **`themeVariant="glass"`** (the only built-in extra look; it adapts to light and dark) is a prop on nearly every component, and the last argument of `showModal`/`showAlert`/`showToast`. For a coherent look across the app, set the global variant (`config.theme.themeVariant` or `useTheme().setThemeVariant("glass")`) instead of repeating the prop: every component uses it unless it gets its own `themeVariant`. `themeVariant="default"` forces the base look. Define your own looks in `config.theme.variants`.
 3. **Controlled or not.** Inputs accept `value` + `onChange` (controlled) or `defaultValue` (uncontrolled). Handlers receive the *value*, not the event: `Select`, `Switch`, `Slider`, `Spinner`, `RadioGroup`, `ColorPicker`, `DatePicker`, `FileInput`, `ImageInput` use `onChange(value)`. Plain `Input`, `TextArea`, `Password` use the normal DOM event.
 4. **`name` adds a hidden input** so native forms submit the value.
 5. **Don't rebuild what exists.** Use `Surface` for cards, `Dropdown` for any anchored panel, `showModal` for dialogs, `Field`/`useFieldStyles` for custom form fields.
@@ -70,8 +70,8 @@ const box = instantiate(({ close, update }) => <MyDialog onDone={close} />); // 
 
 ## Theming
 
-- Colors: `theme.colors` and `theme.dark.colors` (`primary`, `secondary`, `text`, `background`, `border`, `controlBorder` for the edges of inputs, switches, radios and sliders, `header.{background,border}`). Toggle dark with `useTheme().setDarkMode(true)` or `config.theme.dark.enabled`.
-- `useTheme()` returns the `theme` values, `env`, `currentColors` (active mode) and setters: `setColors`, `setDark`, `setDarkMode`, `setText`, `setNotifications`, `setVariant`, `setTheme`, `setEnv`.
+- Colors: `theme.colors` and `theme.dark.colors` (`primary`, `secondary`, `text`, `background`, `border`, `controlBorder` for the edges of inputs, switches, radios and sliders, `surface.{background,border}` for `Header`, `Sidebar` and `filled` fields; the `Surface` component uses `background` and `border` instead). Toggle dark with `useTheme().setDarkMode(true)` or `config.theme.dark.enabled`.
+- `useTheme()` returns the `theme` values, `env`, `currentColors` (active mode) and setters: `setColors`, `setDark`, `setDarkMode`, `setText`, `setNotifications`, `setVariant` (defines a variant), `setThemeVariant` (switches the active one), `setTheme`, `setEnv`.
 - Text classes: `useTheme().text.{title,subtitle,paragraph}` are Tailwind class strings you can reuse for consistent headings.
 - Variants: `variants[name][component][part] = { className?, style? }`. Component and part names are typed (`ComponentParts`), so a typo is a TypeScript error. See [references/components.md](references/components.md) for the part list.
 

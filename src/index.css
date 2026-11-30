@@ -14,8 +14,8 @@
   --theme-background: #ffffff;
   --theme-border: #e4e4e7;
   --theme-control-border: #8b8896;
-  --theme-header-background: #ffffff;
-  --theme-header-border: #e4e4e7;
+  --theme-surface-background: #ffffff;
+  --theme-surface-border: #e4e4e7;
   --theme-soft: color-mix(in srgb, var(--theme-background) 92%, var(--theme-text));
   --theme-shadow-light: rgba(255, 255, 255, 0.9);
   --theme-shadow-dark: rgba(0, 0, 0, 0.18);

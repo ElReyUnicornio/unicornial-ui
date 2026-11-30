@@ -59,6 +59,11 @@ export function ThemeProvider({ children, config }: ThemeProviderProps) {
     [setTheme],
   );
 
+  const setThemeVariant = useCallback(
+    (name: string) => setTheme({ themeVariant: name }),
+    [setTheme],
+  );
+
   const currentColors = theme.dark.enabled ? theme.dark.colors : theme.colors;
 
   // Expose the active colors as CSS variables so variants can use them in plain CSS/Tailwind.
@@ -77,8 +82,8 @@ export function ThemeProvider({ children, config }: ThemeProviderProps) {
       "--theme-background": currentColors.background,
       "--theme-border": currentColors.border,
       "--theme-control-border": currentColors.controlBorder,
-      "--theme-header-background": currentColors.header.background,
-      "--theme-header-border": currentColors.header.border,
+      "--theme-surface-background": currentColors.surface.background,
+      "--theme-surface-border": currentColors.surface.border,
       // Slightly shifted surface and its two shadows, used by the neumorph variant.
       "--theme-soft": `color-mix(in srgb, ${currentColors.background} 92%, ${currentColors.text})`,
       "--theme-shadow-light": dark ? "rgba(255, 255, 255, 0.06)" : "rgba(255, 255, 255, 0.9)",
@@ -101,6 +106,7 @@ export function ThemeProvider({ children, config }: ThemeProviderProps) {
       setText,
       setNotifications,
       setVariant,
+      setThemeVariant,
       setTheme,
       setEnv,
     }),
@@ -115,6 +121,7 @@ export function ThemeProvider({ children, config }: ThemeProviderProps) {
       setText,
       setNotifications,
       setVariant,
+      setThemeVariant,
       setTheme,
     ],
   );
@@ -160,6 +167,7 @@ const fallbackTheme: ThemeContextValue = {
   setText: noop,
   setNotifications: noop,
   setVariant: noop,
+  setThemeVariant: noop,
   setTheme: noop,
   setEnv: noop,
 };

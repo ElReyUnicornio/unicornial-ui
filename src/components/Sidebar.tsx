@@ -71,10 +71,10 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
 
   const themeStyle = enabled
     ? {
-        backgroundColor: currentColors.header.background,
+        backgroundColor: currentColors.surface.background,
         borderRightWidth: 1,
         borderRightStyle: "solid" as const,
-        borderRightColor: currentColors.header.border,
+        borderRightColor: currentColors.surface.border,
         color: currentColors.text,
       }
     : undefined;

@@ -143,15 +143,16 @@ Claves de `theme`:
 
 | Clave | Contenido |
 |---|---|
-| `colors` | `primary`, `secondary`, `text`, `background`, `border`, `controlBorder` (bordes de campos, switches, radios y sliders; antes usaban `border`), `header.{background,border}` |
+| `colors` | `primary`, `secondary`, `text`, `background`, `border`, `controlBorder` (bordes de campos, switches, radios y sliders; antes usaban `border`), `surface.{background,border}` (`Header`, `Sidebar` y campos `filled`; antes se llamaba `header`) |
 | `dark` | `enabled` y `colors` (misma forma que `colors`) para el modo oscuro |
 | `text` | clases Tailwind para `title`, `subtitle`, `paragraph` |
 | `notifications` | `position` de los toasts |
 | `variants` | estilos personalizados por componente (ver abajo) |
+| `themeVariant` | variante activa en todos los componentes (`"default"` es el aspecto base) |
 
 Claves de `env`: `apiUrl` (url base de los wrappers `get`, `post`, etc.).
 
-`useTheme()` devuelve la parte `theme`, `env`, `currentColors` (colores del modo activo) y los setters `setColors`, `setDark`, `setDarkMode`, `setText`, `setNotifications`, `setVariant`, `setTheme` y `setEnv`.
+`useTheme()` devuelve la parte `theme`, `env`, `currentColors` (colores del modo activo) y los setters `setColors`, `setDark`, `setDarkMode`, `setText`, `setNotifications`, `setVariant`, `setThemeVariant`, `setTheme` y `setEnv`.
 
 #### Variantes
 `variants[nombre][componente][parte]` es `{ className?, style? }` (clases Tailwind y/o CSS). Viene `glass`, que adapta su intensidad al modo claro y al oscuro; puedes añadir las tuyas o sobrescribir partes de las existentes. Los nombres de componente y de parte están tipados (`ComponentParts`), así que una parte mal escrita es un error de TypeScript:
@@ -171,7 +172,9 @@ Claves de `env`: `apiUrl` (url base de los wrappers `get`, `post`, etc.).
 </ThemeProvider>
 ```
 
-- Se activan con la prop `themeVariant` (también como último argumento de `showModal`, `showAlert` y `showToast`). Orden de prioridad: estilos base < variante < props `className`/`style`.
+- La variante global se define con `config.theme.themeVariant` y se cambia con `useTheme().setThemeVariant("glass")`; la usan todos los componentes, incluidos los creados con `showModal`, `showAlert`, `showDrawer` y `showToast`.
+- La prop `themeVariant` (también argumento de `showModal`, `showAlert`, `showDrawer` y `showToast`) tiene prioridad sobre la global; `themeVariant="default"` vuelve al aspecto base.
+- Orden de prioridad: estilos base < variante < props `className`/`style`.
 - Componentes y partes: `surface.root`, `button.root`, `input.{root,label,field}`, `header.{root,navButton}`, `modal.{backdrop,container,header,title,body}`, `alertDialog.{backdrop,container,icon,message}`, `alert.root`, `toast.root`, `tooltip.{root,arrow}`, `tab.{root,selected}`, `separator.root`, `dropdown.root`, `select.{option,optionActive}`, `switch.{track,thumb}`, `spinner.button`, `slider.{track,fill,thumb}`, `radio.{control,dot}`, `progressBar.{track,bar}`, `imageInput.area`, `datePicker.{day,daySelected}`, `colorPicker.swatch`, `drawer.{backdrop,container,header,title,body}`, `accordion.{root,item,header,body}`, `sidebar.{root,header,button}`.
 - Los estilos pueden usar las variables CSS del tema: `--theme-primary`, `--theme-secondary`, `--theme-text`, `--theme-background`, `--theme-border`, `--theme-control-border`, `--theme-soft`, `--theme-shadow-light`, `--theme-shadow-dark`; y `--alert-color`, `--alert-bg`, `--alert-border` en `alert` y `toast`.
 - Si usas clases Tailwind en la configuración, los estilos en línea (`style`) ganan sobre las clases; para sobrescribir una clase base usa `style` o el modificador `!`.

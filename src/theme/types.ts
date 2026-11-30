@@ -9,7 +9,8 @@ export interface ThemeColors {
   border: string;
   /** Edges of inputs, switches, radios and slider tracks. Needs 3:1 against the background. */
   controlBorder: string;
-  header: {
+  /** Header, Sidebar and `filled` fields. The `Surface` component uses `background` and `border`. */
+  surface: {
     background: string;
     border: string;
   };
@@ -91,13 +92,18 @@ export type ComponentVariant<C extends ComponentName = ComponentName> = Partial<
 /** variants[name][component][part], e.g. variants.glass.input.label */
 export type ThemeVariant = { [C in ComponentName]?: ComponentVariant<C> };
 
-/** Everything visual: colors, text, notifications and the component variants. */
+/** Everything visual: colors, text, notifications, the component variants and the active one. */
 export interface ThemeConfig {
   colors: ThemeColors;
   dark: ThemeDark;
   text: ThemeText;
   notifications: ThemeNotifications;
   variants: Record<string, ThemeVariant>;
+  /**
+   * Name of the variant every component uses when it gets no `themeVariant` prop.
+   * `"default"` is the base look.
+   */
+  themeVariant: string;
 }
 
 /** Environment values. `apiUrl` is the base url used by the http wrappers. */
@@ -124,7 +130,10 @@ export interface ThemeContextValue extends ThemeConfig {
   setDarkMode: (enabled: boolean) => void;
   setText: (text: Partial<ThemeText>) => void;
   setNotifications: (notifications: Partial<ThemeNotifications>) => void;
+  /** Defines (or extends) a variant. To switch the active one use `setThemeVariant`. */
   setVariant: (name: string, variant: ThemeVariant) => void;
+  /** Changes the variant used by every component without a `themeVariant` prop. */
+  setThemeVariant: (name: string) => void;
   setTheme: (config: DeepPartial<ThemeConfig>) => void;
   setEnv: (env: Partial<EnvConfig>) => void;
 }

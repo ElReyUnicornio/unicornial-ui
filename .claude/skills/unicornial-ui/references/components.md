@@ -1,6 +1,6 @@
 # unicornial-ui component catalog
 
-Every prop type is exported as `<Name>Props` from the package root. `themeVariant` (string) is accepted by almost every component. Variant parts are typed by `ComponentParts`.
+Every prop type is exported as `<Name>Props` from the package root. `themeVariant` (string) is accepted by almost every component; without it they use the theme's global `themeVariant`. Variant parts are typed by `ComponentParts`.
 
 ## Layout
 

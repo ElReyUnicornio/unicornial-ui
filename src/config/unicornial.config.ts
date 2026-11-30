@@ -16,7 +16,7 @@ export const unicornialConfig = {
       background: "#ffffff",
       border: "#e4e4e7",
       controlBorder: "#8b8896",
-      header: {
+      surface: {
         background: "#ffffff",
         border: "#e4e4e7",
       },
@@ -30,7 +30,7 @@ export const unicornialConfig = {
         background: "#0b0912",
         border: "#2a2535",
         controlBorder: "#6b6584",
-        header: {
+        surface: {
           background: "#0b0912",
           border: "#2a2535",
         },
@@ -45,6 +45,7 @@ export const unicornialConfig = {
       position: "top-right",
     },
     variants: { glass },
+    themeVariant: "default",
   },
   env: {
     /** Base url used by the http wrappers. */
