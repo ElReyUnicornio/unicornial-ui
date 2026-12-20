@@ -175,3 +175,12 @@ export {
 } from "./utils/color";
 export type { ColorSpace, ColorFormat } from "./utils/color";
 export { toIso, parseIso, todayIso, daysInMonth, formatDate } from "./utils/date";
+
+// drag and drop
+export { Sortable } from "./components/Sortable";
+export type {
+  SortableProps,
+  SortableItemState,
+  SortableHandleProps,
+  SortableMessages,
+} from "./components/Sortable";

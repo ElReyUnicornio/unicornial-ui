@@ -1,6 +1,6 @@
 ---
 name: unicornial-ui
-description: Use when building or editing a React UI with the unicornial-ui component library (imports from "unicornial-ui"): setting up ThemeProvider and unicornialConfig, using its components (Button, Input, Select, Form, Modal, Drawer, Tabs, Sidebar...), forms with Validate, the imperative helpers showModal/showAlert/showToast, themeVariant looks like glass, dark mode, or the get/post HTTP wrappers. Also use when the user asks how to use, theme or extend unicornial-ui.
+description: Use when building or editing a React UI with the unicornial-ui component library (imports from "unicornial-ui"): setting up ThemeProvider and unicornialConfig, using its components (Button, Input, Select, Form, Modal, Drawer, Tabs, Sidebar, Sortable...), forms with Validate, the imperative helpers showModal/showAlert/showToast, themeVariant looks like glass, dark mode, or the get/post HTTP wrappers. Also use when the user asks how to use, theme or extend unicornial-ui.
 ---
 
 # Using unicornial-ui
@@ -87,6 +87,29 @@ const box = instantiate(({ close, update }) => <MyDialog onDone={close} />); // 
 ## HTTP wrappers
 
 `get`, `post`, `put`, `patch`, `del` `(route, data?, requireAuth?)`. They prefix `env.apiUrl`, send JSON, put `data` in the query string for GET/DELETE, add `Authorization: Bearer <localStorage.token>` when `requireAuth` is true, and throw `HttpError` (`status`, `body`) on non-2xx.
+
+## Drag and drop: `Sortable`
+
+Reorderable list with pointer (mouse, touch, pen) and keyboard support, auto-scroll near the edges and screen reader announcements. Do not add a drag-and-drop library.
+
+```tsx
+<Sortable
+  items={categories}
+  getId={(c) => c.id}
+  getLabel={(c) => c.name}
+  onReorder={(ids) => setCategories(ids.map((id) => byId[id]))}
+  renderItem={(c, { handleProps, dragging }) => (
+    <div className={dragging ? "shadow-lg" : ""}>
+      <span {...handleProps}>⠿</span> {c.name}
+    </div>
+  )}
+/>
+```
+
+- Spread `handleProps` on the element the user grabs (a handle or the whole row); it sets `role`, ARIA attributes, the key handler and `touch-action: none`. Without it nothing can be dragged.
+- `onReorder(ids)` gets the ids in the new order, only on drop and only if the order changed. It does not reorder for you: update `items` yourself.
+- Keyboard: space/Enter lifts and drops, arrows move, Escape cancels.
+- `direction`: `"vertical"` (default) or `"horizontal"`; `disabled`; `className`/`style` for the list, `itemClassName` for each item wrapper. Screen reader texts are English: translate them with `messages` (`instructions`, `lifted`, `moved`, `dropped`, `canceled`).
 
 ## Gotchas
 

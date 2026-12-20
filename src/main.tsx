@@ -38,6 +38,7 @@ import {
   UnicornialTextArea,
 } from "./components/UnicornialFields";
 import { UnicornialInput } from "./components/UnicornialInput";
+import { Sortable } from "./components/Sortable";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -79,7 +80,9 @@ function Card({
       {children}
       {code && (
         <details className="text-sm">
-          <summary className="cursor-pointer select-none opacity-70 hover:opacity-100">Code</summary>
+          <summary className="cursor-pointer select-none opacity-70 hover:opacity-100">
+            Code
+          </summary>
           <pre className="mt-2 overflow-x-auto rounded-md bg-hover p-3 text-xs">
             <code className="font-mono">{code}</code>
           </pre>
@@ -584,6 +587,57 @@ function InteractionSection({ look }: SectionProps) {
   );
 }
 
+function SortableDemo({ look }: SectionProps) {
+  const [items, setItems] = useState([
+    { id: "a", name: "Tacos" },
+    { id: "b", name: "Burritos" },
+    { id: "c", name: "Quesadillas" },
+    { id: "d", name: "Bebidas" },
+  ]);
+  return (
+    <Card
+      title="Sortable"
+      description="Drag the handle with mouse or touch, or focus it and use space + arrows."
+      look={look}
+      code={`<Sortable
+  items={items}
+  getId={(item) => item.id}
+  getLabel={(item) => item.name}
+  onReorder={(ids) => setItems(ids.map((id) => byId[id]))}
+  renderItem={(item, { handleProps, dragging }) => (
+    <div><span {...handleProps}>⠿</span> {item.name}</div>
+  )}
+/>`}
+    >
+      <Sortable
+        className="gap-2"
+        items={items}
+        getId={(item) => item.id}
+        getLabel={(item) => item.name}
+        onReorder={(ids) => setItems(ids.map((id) => items.find((item) => item.id === id)!))}
+        renderItem={(item, { handleProps, dragging }) => (
+          <div
+            className={`flex items-center gap-3 rounded-md border p-2 bg-hover ${dragging ? "shadow-lg" : ""}`}
+          >
+            <span {...handleProps} className="px-1 rounded focus-visible:outline-2">
+              ⠿
+            </span>
+            {item.name}
+          </div>
+        )}
+      />
+    </Card>
+  );
+}
+
+function DragSection({ look }: SectionProps) {
+  return (
+    <Grid>
+      <SortableDemo look={look} />
+    </Grid>
+  );
+}
+
 // page ----------------------------------------------------------------------------------------------
 
 const sections = [
@@ -594,6 +648,7 @@ const sections = [
   { id: "overlays", label: "Overlays", Component: OverlaysSection },
   { id: "navigation", label: "Navigation", Component: NavigationSection },
   { id: "interaction", label: "Interaction", Component: InteractionSection },
+  { id: "drag", label: "Drag & drop", Component: DragSection },
 ];
 
 const looks = [undefined, "glass"];
@@ -644,7 +699,12 @@ function Main() {
       }}
     >
       <Header themeVariant={look} className="z-10">
-        <Header.Logo src={Logo} darkSrc={darkLogo} alt="Logo" title={narrow ? "" : "Unicornial-UI"} />
+        <Header.Logo
+          src={Logo}
+          darkSrc={darkLogo}
+          alt="Logo"
+          title={narrow ? "" : "Unicornial-UI"}
+        />
         <div className="ml-auto flex items-center gap-3 sm:gap-4">
           <div className="hidden md:flex items-center gap-1" role="group" aria-label="Look">
             {looks.map((name) => (
@@ -715,7 +775,9 @@ function Main() {
           mask="none"
           className="flex-1 min-w-0 overflow-auto"
         >
-          <main className={`w-full mx-auto p-6 flex flex-col gap-6 ${compare ? "max-w-7xl" : "max-w-5xl"}`}>
+          <main
+            className={`w-full mx-auto p-6 flex flex-col gap-6 ${compare ? "max-w-7xl" : "max-w-5xl"}`}
+          >
             <div>
               <h1 className="text-2xl font-bold">{active.label}</h1>
               <p className="text-sm opacity-70">

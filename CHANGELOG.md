@@ -85,3 +85,31 @@ instantiate(({ close }) => (
   </Modal>
 ));
 ```
+
+#### `Sortable`: reordenar listas arrastrando
+
+Lista que se reordena con mouse, pantalla táctil o pluma, y también con el teclado. No tiene dependencias.
+
+```tsx
+import { Sortable } from "unicornial-ui";
+
+<Sortable
+  items={categories}
+  getId={(category) => category.id}
+  getLabel={(category) => category.name}
+  onReorder={(ids) => saveOrder(ids)}
+  renderItem={(category, { handleProps, dragging }) => (
+    <div style={{ opacity: dragging ? 0.8 : 1 }}>
+      <span {...handleProps}>⠿</span>
+      {category.name}
+    </div>
+  )}
+/>
+```
+
+- El arrastre empieza en el elemento que recibe `handleProps`: puede ser una manija o la fila entera. `handleProps` aplica `touch-action: none` para que el navegador no haga scroll mientras arrastras.
+- `onReorder(ids)` recibe los ids en el nuevo orden. Solo se llama al soltar, y solo si el orden cambió.
+- Teclado: espacio o Enter levanta y suelta el elemento, las flechas lo mueven y Escape cancela.
+- Hace scroll automático al acercarse al borde.
+- `direction` acepta `"vertical"` (por defecto) o `"horizontal"`. `disabled` desactiva el arrastre.
+- Anuncia cada movimiento a los lectores de pantalla. Los textos vienen en inglés; tradúcelos con `messages` (`instructions`, `lifted`, `moved`, `dropped`, `canceled`).

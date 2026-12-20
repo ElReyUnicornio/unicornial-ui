@@ -52,6 +52,14 @@ Custom fields: `Field` (label wrapper), `useFieldStyles(themeVariant, variant)`,
 
 `Modal`, `Drawer`, `AlertDialog` and `Toast` are normally opened with the imperative helpers instead of rendering them by hand. Use the components directly only inside `instantiate`.
 
+## Drag and drop
+
+| Component | Key props | Variant parts |
+|---|---|---|
+| `Sortable` | `items`, `getId`, `renderItem(item, { index, dragging, handleProps })`, `onReorder(ids)`, `getLabel`, `direction`: vertical \| horizontal, `disabled`, `messages`, `itemClassName` | none (style it with `className`/`style` and in `renderItem`) |
+
+Types: `SortableProps`, `SortableItemState`, `SortableHandleProps`, `SortableMessages`.
+
 ## Hooks and utilities
 
 - Hooks: `useTheme`, `useVariant`, `useForm`, `useFormField`, `useControllable`, `useDebounce`, `useMediaQuery`, `useEscape`, `useFocusTrap`.
