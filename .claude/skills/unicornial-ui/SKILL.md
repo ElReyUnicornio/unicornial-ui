@@ -24,7 +24,7 @@ import { ThemeProvider } from "unicornial-ui";
 ## Core rules
 
 1. **Look comes from the theme, not from per-component styles.** Prefer `config.theme` and the `themeVariant` prop over ad-hoc `className`/`style`. Precedence: base styles < variant < your `className`/`style`; inline `style` beats Tailwind classes.
-2. **`themeVariant="glass"`** (the only built-in extra look; it adapts to light and dark) is a prop on nearly every component, and the last argument of `showModal`/`showAlert`/`showToast`. For a coherent look across the app, set the global variant (`config.theme.themeVariant` or `useTheme().setThemeVariant("glass")`) instead of repeating the prop: every component uses it unless it gets its own `themeVariant`. `themeVariant="default"` forces the base look. In glass, `<Surface className="solid">` (also `Modal`) gives a flat, almost opaque panel. Define your own looks in `config.theme.variants`.
+2. **`themeVariant="glass"`** (the only built-in extra look; it adapts to light and dark) is a prop on nearly every component, and the last argument of `showModal`/`showAlert`/`showToast`. For a coherent look across the app, set the global variant (`config.theme.themeVariant` or `useTheme().setThemeVariant("glass")`) instead of repeating the prop: every component uses it unless it gets its own `themeVariant`. `themeVariant="default"` forces the base look. In glass, `<Surface className="solid">` (also `Modal`) gives a flat, almost opaque panel; `Sidebar` and `Drawer` have square corners there so they line up with the header and the screen edge. Define your own looks in `config.theme.variants`.
 3. **Controlled or not.** Inputs accept `value` + `onChange` (controlled) or `defaultValue` (uncontrolled). Handlers receive the *value*, not the event: `Select`, `Switch`, `Slider`, `Spinner`, `RadioGroup`, `ColorPicker`, `DatePicker`, `FileInput`, `ImageInput` use `onChange(value)`. Plain `Input`, `TextArea`, `Password` use the normal DOM event.
 4. **`name` adds a hidden input** so native forms submit the value.
 5. **Don't rebuild what exists.** Use `Surface` for cards, `Dropdown` for any anchored panel, `showModal` for dialogs, `Field`/`useFieldStyles` for custom form fields.
@@ -110,6 +110,21 @@ Reorderable list with pointer (mouse, touch, pen) and keyboard support, auto-scr
 - `onReorder(ids)` gets the ids in the new order, only on drop and only if the order changed. It does not reorder for you: update `items` yourself.
 - Keyboard: space/Enter lifts and drops, arrows move, Escape cancels.
 - `direction`: `"vertical"` (default) or `"horizontal"`; `disabled`; `className`/`style` for the list, `itemClassName` for each item wrapper. Screen reader texts are English: translate them with `messages` (`instructions`, `lifted`, `moved`, `dropped`, `canceled`).
+
+## Images: `ImageInput`
+
+Drag & drop, preview and a built-in crop editor (a button on the preview opens a modal with a canvas). Do not add a cropping library.
+
+```tsx
+<UnicornialImageInput name="avatar" label="Avatar" aspectRatio={1} borderRadius={50} />
+<ImageInput label="Cover" aspectRatio={16 / 9} onChange={setCover} />
+```
+
+- `aspectRatio` is width / height (free crop without it). `borderRadius` is a percentage of the shorter side, 0-50, not pixels; 50 with `aspectRatio={1}` is a circle. The user cannot change either in the editor.
+- Both apply only when the user edits the image and presses Apply; an unedited image is delivered as chosen. If the ratio is mandatory, check it yourself.
+- `onChange(file | null)` is called on choose, on Apply (with the edited file) and on remove. Editing again starts from the original image.
+- Rounded corners turn a JPEG into a PNG (transparency), so the backend must accept PNG. `maxSize` is checked again on the edited file.
+- `editable={false}` hides the edit button.
 
 ## Gotchas
 

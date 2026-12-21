@@ -4,13 +4,7 @@ Los cambios relevantes de `unicornial-ui` se documentan en este archivo. El form
 
 ## [Sin publicar]
 
-Cambios desde la versión 1.2.0. **Incluye cambios incompatibles:** revisa la sección siguiente antes de actualizar.
-
-### ⚠️ Cambios incompatibles
-
-#### Tipos `ThemeConfig` y `ThemeContextValue`
-
-`ThemeConfig` incluye la propiedad obligatoria `themeVariant`, y `ThemeContextValue` incluye además `setThemeVariant`. Solo te afecta si construyes esos objetos completos, por ejemplo en un mock para pruebas.
+Cambios desde la versión 1.2.1.
 
 ### Añadido
 
