@@ -34,12 +34,15 @@ const shadow = (size: number, glow: number, shade: number, outer: string) =>
     outer,
   ].join(", ");
 
+/** Corner radii: `panel` for containers, `control` for what goes inside them. */
+const RADIUS = { panel: "0.75rem", control: "0.5rem" };
+
 const PANEL_SHADOW = shadow(22, 45, 0.2, `0 10px 30px -8px ${indigo(0.28)}`);
 const CARD_SHADOW = shadow(22, 40, 0.2, `0 4px 14px -4px ${indigo(0.25)}`);
 const NOTICE_SHADOW = shadow(16, 35, 0.12, `0 4px 14px -4px ${indigo(0.25)}`);
 
 /** Frosted panel: translucent fill, sheen, blur, light border. */
-const panel = (blurPx: number, boxShadow: string, radius: string): CSSProperties => ({
+const panel = (blurPx: number, boxShadow: string, radius: string = RADIUS.panel): CSSProperties => ({
   backgroundColor: fill(32),
   backgroundImage: SHEEN,
   ...blur(blurPx),
@@ -48,7 +51,7 @@ const panel = (blurPx: number, boxShadow: string, radius: string): CSSProperties
   borderRadius: radius,
 });
 
-/** Translucent field with a light border (inputs, radio, image area). */
+/** Translucent, blurred background (radio, image area, progress track...). */
 const field = (blurPx: number, fillPercent: number): CSSProperties => ({
   backgroundColor: fill(fillPercent),
   ...blur(blurPx),
@@ -70,7 +73,7 @@ const solid = (part: "fill" | "sheen" | "border" | "shadow", fallback: string) =
   `var(--glass-solid-${part}, ${fallback})`;
 
 const surfaceStyle: CSSProperties = {
-  ...panel(18, PANEL_SHADOW, "1.5rem"),
+  ...panel(18, PANEL_SHADOW),
   backgroundColor: solid("fill", fill(32)),
   backgroundImage: solid("sheen", SHEEN),
   borderColor: solid("border", white(70)),
@@ -87,25 +90,26 @@ const dialogContainer = {
   ...blur(24),
 } satisfies CSSProperties;
 
-/** Same look for Modal, AlertDialog and Drawer. */
+/** Same look for Modal and AlertDialog. */
 const dialog = {
   backdrop: { style: dimmedBackdrop },
   container: { style: dialogContainer },
 };
 
-// The sidebar only has a border on its right side.
-const { borderColor: _all, ...sidebarPanel } = panel(18, PANEL_SHADOW, "0 1.5rem 1.5rem 0");
+// The sidebar only has a border on its right side, and square corners so it lines up with the
+// header and whatever else touches it.
+const { borderColor: _all, ...sidebarPanel } = panel(18, PANEL_SHADOW, "0");
 
 const notice = {
   root: {
-    style: { ...blur(12), borderRadius: "1rem", boxShadow: NOTICE_SHADOW },
+    style: { ...blur(12), borderRadius: RADIUS.panel, boxShadow: NOTICE_SHADOW },
   },
 };
 
 export const glass: ThemeVariant = {
   surface: { root: { className: "glass-surface", style: surfaceStyle } },
   button: {
-    root: { style: { borderRadius: "0.875rem" } },
+    root: { style: { borderRadius: RADIUS.control } },
     // A translucent chip that follows the text color, instead of a solid light button.
     secondary: {
       style: {
@@ -118,22 +122,20 @@ export const glass: ThemeVariant = {
     label: { style: { color: "var(--theme-text)", fontWeight: 600 } },
     field: {
       style: {
-        ...field(10, 40),
-        borderColor: white(70),
-        borderRadius: "0.875rem",
+        backgroundColor: "var(--glass-field-fill)",
+        ...blur(10),
+        borderColor: "var(--glass-field-border)",
+        borderRadius: RADIUS.control,
         color: "var(--theme-text)",
-        boxShadow: [
-          `inset 0 2px 8px ${indigo(0.18)}`,
-          `inset 0 0 0 1px ${white(70)}`,
-          `inset 0 -1px 0 ${white(60)}`,
-        ].join(", "),
+        // Keeps the Tailwind focus ring, which an inline box-shadow would otherwise replace.
+        boxShadow: "var(--glass-field-shadow), var(--tw-ring-shadow, 0 0 #0000)",
       },
     },
   },
   header: {
     root: {
       style: {
-        ...panel(18, PANEL_SHADOW, "9999px"),
+        ...panel(18, PANEL_SHADOW),
         top: "0.75rem",
         left: "1rem",
         width: "calc(100% - 2rem)",
@@ -144,18 +146,19 @@ export const glass: ThemeVariant = {
     },
   },
   footer: {
-    root: { style: { ...panel(18, PANEL_SHADOW, "1.75rem"), borderWidth: 1, borderStyle: "solid" } },
+    root: { style: { ...panel(18, PANEL_SHADOW), borderWidth: 1, borderStyle: "solid" } },
   },
-  wireframe: { root: { style: { ...field(14, 30), borderRadius: "1.25rem" } } },
+  wireframe: { root: { style: { ...field(14, 30), borderRadius: RADIUS.panel } } },
   sidebar: {
     root: { style: { ...sidebarPanel, borderRightColor: white(70) } },
-    button: { style: { borderRadius: "9999px" } },
+    button: { style: { borderRadius: RADIUS.control } },
   },
   modal: dialog,
   alertDialog: dialog,
-  drawer: dialog,
+  // Attached to a screen edge, so it is square like the sidebar.
+  drawer: { ...dialog, container: { style: { ...dialogContainer, borderRadius: 0 } } },
   accordion: {
-    root: { style: panel(14, CARD_SHADOW, "1.25rem") },
+    root: { style: panel(14, CARD_SHADOW) },
     header: { style: { fontWeight: 600 } },
   },
   alert: {
@@ -169,17 +172,17 @@ export const glass: ThemeVariant = {
     },
   },
   tooltip: {
-    root: { style: { ...panel(14, CARD_SHADOW, "0.75rem"), backgroundColor: fill(55) } },
+    root: { style: { ...panel(14, CARD_SHADOW, RADIUS.control), backgroundColor: fill(55) } },
     arrow: { style: { backgroundColor: fill(55) } },
   },
-  tab: { root: { style: { borderRadius: "0.75rem 0.75rem 0 0" } } },
-  dropdown: { root: { style: panel(18, PANEL_SHADOW, "1.25rem") } },
+  tab: { root: { style: { borderRadius: `${RADIUS.control} ${RADIUS.control} 0 0` } } },
+  dropdown: { root: { style: panel(18, PANEL_SHADOW) } },
   switch: { track: { style: rim }, thumb: { style: thumbShadow } },
   spinner: {
     button: {
       style: {
         backgroundColor: "color-mix(in srgb, var(--theme-primary) 18%, transparent)",
-        borderRadius: "9999px",
+        borderRadius: "0.375rem",
       },
     },
   },
@@ -196,7 +199,7 @@ export const glass: ThemeVariant = {
   },
   imageInput: {
     area: {
-      style: { ...field(10, 30), borderColor: white(70), borderRadius: "1rem" },
+      style: { ...field(10, 30), borderColor: "var(--glass-field-border)", borderRadius: RADIUS.control },
     },
   },
 };

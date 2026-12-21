@@ -31,7 +31,7 @@ Every prop type is exported as `<Name>Props` from the package root. `themeVarian
 | `ColorPicker` | `value` (#rrggbb), `format`: hex \| rgb \| hsl \| oklch (display only), `onChange(hex)` | `colorPicker.swatch` + `input.*` |
 | `DatePicker` | `value` (YYYY-MM-DD), `format` (tokens YYYY, YY, MMMM, MMM, MM, M, DD, D), `locale`, `weekStartsOn`, `min`, `max`, `onChange(date)` | `datePicker.{day,daySelected}` + `input.*` |
 | `FileInput` | `accept`, `multiple`, `onChange(files)` | `input.*` |
-| `ImageInput` | `accept`, `maxSize` (bytes), `onChange(file \| null)` (drag & drop + preview) | `imageInput.area` |
+| `ImageInput` | `accept`, `maxSize` (bytes), `editable` (default `true`: button that opens a crop editor), `aspectRatio` (width / height, free if omitted), `borderRadius` (0-50, % of the shorter side; both apply when the image is edited), `onChange(file \| null)` (drag & drop + preview; also called when an edit is applied, and rounded corners turn a JPEG into a PNG) | `imageInput.area` |
 | `ProgressBar` | `value`, `max`, `label`, `showValue`, `indeterminate` | `progressBar.{track,bar}` |
 
 Connected versions (inside `<Form>`, need `name`): `UnicornialInput`, `UnicornialPassword`, `UnicornialTextArea`, `UnicornialSelect`, `UnicornialSwitch`, `UnicornialSpinner`, `UnicornialSlider`, `UnicornialRadioGroup`, `UnicornialColorPicker`, `UnicornialDatePicker`, `UnicornialFileInput`, `UnicornialImageInput`. They take the base props plus `name` and `validator`.

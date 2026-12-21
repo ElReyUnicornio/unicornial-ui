@@ -205,7 +205,13 @@ function FormsSection({ look }: SectionProps) {
         </Card>
         <Card title="Files" look={look}>
           <UnicornialFileInput themeVariant={look} name="document" label="Document" />
-          <UnicornialImageInput themeVariant={look} name="avatar" label="Avatar" />
+          <UnicornialImageInput
+            themeVariant={look}
+            name="avatar"
+            label="Avatar"
+            aspectRatio={1}
+            borderRadius={50}
+          />
         </Card>
         <Card
           title="Submit"

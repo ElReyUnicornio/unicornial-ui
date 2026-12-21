@@ -1,4 +1,4 @@
-import { useEffect, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { CloseIcon } from "./icons";
 import { cx } from "../theme/variants";
 import type { StyleDef } from "../theme/types";
@@ -82,11 +82,19 @@ interface BackdropProps {
 /** Full-screen dimmed layer shared by Modal, Drawer and AlertDialog. */
 export function Backdrop({ onDismiss, className, themed, children }: BackdropProps) {
   useEscape(onDismiss);
+  // A drag that starts inside the content and ends out here also fires a click on the backdrop.
+  const pressedOutside = useRef(true);
   return (
     <div
       className={cx("fixed inset-0 z-1000", className, themed.className)}
       style={{ backgroundColor: "#00000066", ...themed.style }}
-      onClick={onDismiss}
+      onPointerDown={(event) => {
+        pressedOutside.current = event.target === event.currentTarget;
+      }}
+      onClick={() => {
+        if (pressedOutside.current) onDismiss?.();
+        pressedOutside.current = true;
+      }}
     >
       {children}
     </div>

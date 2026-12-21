@@ -28,6 +28,10 @@
   --glass-dialog-fill: 78%;
   --glass-shadow: #6366f1;
   --glass-shadow-strength: 1;
+  /* Fields are flat: an even fill and a crisp edge, no inner shading in light mode. */
+  --glass-field-fill: rgb(255 255 255 / 0.62);
+  --glass-field-border: rgb(49 46 129 / 0.2);
+  --glass-field-shadow: 0 1px 2px rgb(49 46 129 / 0.06);
 }
 
 .dark {
@@ -36,6 +40,11 @@
   --glass-dialog-fill: 60%;
   --glass-shadow: #000;
   --glass-shadow-strength: 2;
+  --glass-field-fill: color-mix(in srgb, var(--theme-background) 80%, transparent);
+  --glass-field-border: rgb(255 255 255 / 0.1);
+  --glass-field-shadow:
+    inset 0 2px 8px rgb(0 0 0 / 0.36), inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    inset 0 -1px 0 rgb(255 255 255 / 0.08);
 }
 
 /*

@@ -46,7 +46,7 @@ function App() {
 - `ColorPicker` — botón con el color y su código; abre un `Dropdown` con pestañas RGB, HSL y OKLCH | props: `value`/`defaultValue`, `format` (hex, rgb, hsl, oklch: solo cambia lo que se muestra), `onChange(hex)` (siempre `#rrggbb`)
 - `DatePicker` — botón con la fecha; abre un calendario | props: `value`/`defaultValue`, `format` (por defecto `YYYY-MM-DD`; tokens YYYY, YY, MMMM, MMM, MM, M, DD, D), `locale`, `weekStartsOn`, `min`, `max`, `onChange(date)` (siempre `YYYY-MM-DD`)
 - `FileInput` — selector de archivos | props: `accept`, `multiple`, `onChange(files)`
-- `ImageInput` — selector de imagen con zona para arrastrar y soltar y vista previa | props: `accept`, `maxSize` (bytes), `onChange(file | null)`
+- `ImageInput` — selector de imagen con zona para arrastrar y soltar y vista previa. El botón de edición abre un modal para recortar la imagen | props: `accept`, `maxSize` (bytes), `editable` (por defecto `true`), `aspectRatio` (ancho / alto del recorte, p. ej. `16 / 9`; libre si no se indica), `borderRadius` (0 a 50, % del lado corto; se aplica al editar), `onChange(file | null)` (también se llama al aplicar una edición; con esquinas redondeadas, un JPEG pasa a PNG)
 - `ProgressBar` — barra de progreso | props: `value`, `max`, `label`, `showValue`, `indeterminate`
 
 Todos aceptan `label` y `themeVariant`, admiten uso controlado (`value` + `onChange`) o no controlado (`defaultValue`) y, si reciben `name`, incluyen un `<input>` oculto para formularios nativos. Los campos (`Input`, `Select`, `TextArea`, `Spinner`, `ColorPicker`, `DatePicker`, `FileInput`) comparten las partes `input.{root,label,field}` de las variantes del tema.
