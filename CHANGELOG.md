@@ -2,7 +2,7 @@
 
 Los cambios relevantes de `unicornial-ui` se documentan en este archivo. El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
-## [Sin publicar]
+## [1.3.0] - 2026-12-21
 
 Cambios desde la versión 1.2.1.
 
